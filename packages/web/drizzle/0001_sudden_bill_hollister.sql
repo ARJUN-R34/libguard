@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX "idx_advisories_unique_package" ON "advisories" USING btree ("package_name","ecosystem");

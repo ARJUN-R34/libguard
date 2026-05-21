@@ -1,0 +1,253 @@
+import { drizzle } from 'drizzle-orm/postgres-js';
+import postgres from 'postgres';
+import { advisories } from './schema';
+
+const DATABASE_URL = process.env.DATABASE_URL;
+
+if (!DATABASE_URL) {
+  console.error('DATABASE_URL environment variable is required');
+  process.exit(1);
+}
+
+const client = postgres(DATABASE_URL);
+const db = drizzle(client);
+
+const SEED_DATA: Array<typeof advisories.$inferInsert> = [
+  {
+    packageName: 'event-stream',
+    ecosystem: 'npm',
+    versions: ['3.3.6'],
+    severity: 'critical',
+    category: 'compromised',
+    title: 'Malicious flatmap-stream dependency stealing cryptocurrency wallets',
+    summary: 'Maintainer account handed off to attacker who injected flatmap-stream, targeting Copay Bitcoin wallet users.',
+    sourceUrl: 'https://blog.npmjs.org/post/180565383195/details-about-the-event-stream-incident',
+    externalIds: ['CVE-2018-1000620', 'GHSA-4xc9-xhrj-v574'],
+    status: 'approved',
+    reportedBy: 'seed',
+  },
+  {
+    packageName: 'flatmap-stream',
+    ecosystem: 'npm',
+    versions: ['0.1.1'],
+    severity: 'critical',
+    category: 'malicious',
+    title: 'Cryptocurrency wallet stealer injected via event-stream',
+    summary: 'Obfuscated payload targeting Copay wallet private keys.',
+    sourceUrl: 'https://blog.npmjs.org/post/180565383195/details-about-the-event-stream-incident',
+    externalIds: ['CVE-2018-1000620'],
+    status: 'approved',
+    reportedBy: 'seed',
+  },
+  {
+    packageName: 'ua-parser-js',
+    ecosystem: 'npm',
+    versions: ['0.7.29', '0.8.0', '1.0.0'],
+    severity: 'critical',
+    category: 'compromised',
+    title: 'Cryptominer and credential stealer injected into ua-parser-js',
+    summary: 'Hijacked maintainer account published versions with cryptominer and password stealer.',
+    sourceUrl: 'https://github.com/nicksullan/ua-parser-js/issues/536',
+    externalIds: ['CVE-2021-43138', 'GHSA-pjwm-rvh2-c87w'],
+    status: 'approved',
+    reportedBy: 'seed',
+  },
+  {
+    packageName: 'coa',
+    ecosystem: 'npm',
+    versions: ['2.0.3', '2.0.4', '2.1.1', '2.1.3', '3.0.1', '3.1.3'],
+    severity: 'critical',
+    category: 'compromised',
+    title: 'Compromised coa package with malicious preinstall script',
+    summary: 'Hijacked via compromised maintainer npm token. Dropped credential-stealing malware.',
+    sourceUrl: 'https://github.com/veged/coa/issues/99',
+    externalIds: ['CVE-2021-44906'],
+    status: 'approved',
+    reportedBy: 'seed',
+  },
+  {
+    packageName: 'rc',
+    ecosystem: 'npm',
+    versions: ['1.2.9', '1.3.9', '2.3.9'],
+    severity: 'critical',
+    category: 'compromised',
+    title: 'Compromised rc package with malicious preinstall script',
+    summary: 'Same attack wave as coa — credential-stealing malware injected via hijacked maintainer account.',
+    sourceUrl: 'https://github.com/dominictarr/rc/issues/131',
+    externalIds: ['CVE-2021-44907'],
+    status: 'approved',
+    reportedBy: 'seed',
+  },
+  {
+    packageName: 'node-ipc',
+    ecosystem: 'npm',
+    versions: ['10.1.1', '10.1.2', '10.1.3', '11.0.0'],
+    severity: 'critical',
+    category: 'protestware',
+    title: 'Protestware: node-ipc overwrites files for Russian/Belarusian IPs',
+    summary: 'Maintainer added code to overwrite file contents on systems with Russian or Belarusian IP addresses.',
+    sourceUrl: 'https://snyk.io/blog/peacenotwar-malicious-npm-node-ipc-package-vulnerability/',
+    externalIds: ['CVE-2022-23812', 'GHSA-97m3-w2cp-4xx6'],
+    status: 'approved',
+    reportedBy: 'seed',
+  },
+  {
+    packageName: 'peacenotwar',
+    ecosystem: 'npm',
+    versions: ['*'],
+    severity: 'critical',
+    category: 'malicious',
+    title: 'Malicious package that overwrites files based on geolocation',
+    summary: 'Dependency of node-ipc protestware attack.',
+    sourceUrl: 'https://snyk.io/blog/peacenotwar-malicious-npm-node-ipc-package-vulnerability/',
+    externalIds: ['CVE-2022-23812'],
+    status: 'approved',
+    reportedBy: 'seed',
+  },
+  {
+    packageName: 'colors',
+    ecosystem: 'npm',
+    versions: ['1.4.1', '1.4.2', '1.4.44-liberty-2'],
+    severity: 'high',
+    category: 'protestware',
+    title: 'Protestware: colors infinite loop DoS',
+    summary: 'Maintainer sabotaged own package with infinite loop printing ZALGO text.',
+    sourceUrl: 'https://www.bleepingcomputer.com/news/security/dev-corrupts-npm-libs-colors-and-faker-breaking-thousands-of-apps/',
+    externalIds: ['GHSA-fhg7-m89q-25r7'],
+    status: 'approved',
+    reportedBy: 'seed',
+  },
+  {
+    packageName: 'faker',
+    ecosystem: 'npm',
+    versions: ['6.6.6'],
+    severity: 'high',
+    category: 'protestware',
+    title: 'Protestware: faker emptied and replaced with protest message',
+    summary: 'Maintainer replaced package contents with "endgame" protest.',
+    sourceUrl: 'https://www.bleepingcomputer.com/news/security/dev-corrupts-npm-libs-colors-and-faker-breaking-thousands-of-apps/',
+    externalIds: [],
+    status: 'approved',
+    reportedBy: 'seed',
+  },
+  {
+    packageName: 'eslint-scope',
+    ecosystem: 'npm',
+    versions: ['3.7.2'],
+    severity: 'critical',
+    category: 'compromised',
+    title: 'Credential theft via compromised eslint-scope',
+    summary: 'Attacker published version that stole npm tokens from .npmrc.',
+    sourceUrl: 'https://eslint.org/blog/2018/07/postmortem-for-malicious-package-publishes/',
+    externalIds: [],
+    status: 'approved',
+    reportedBy: 'seed',
+  },
+  {
+    packageName: 'crossenv',
+    ecosystem: 'npm',
+    versions: ['*'],
+    severity: 'critical',
+    category: 'typosquat',
+    title: 'Typosquat of cross-env — steals environment variables',
+    summary: 'Malicious package mimicking cross-env. Sends all env vars to attacker server.',
+    sourceUrl: 'https://blog.npmjs.org/post/163723642530/crossenv-malware-on-the-npm-registry',
+    externalIds: [],
+    status: 'approved',
+    reportedBy: 'seed',
+  },
+  {
+    packageName: 'cross-env.js',
+    ecosystem: 'npm',
+    versions: ['*'],
+    severity: 'critical',
+    category: 'typosquat',
+    title: 'Typosquat of cross-env — steals environment variables',
+    summary: 'Another variant of the cross-env typosquat family.',
+    sourceUrl: 'https://blog.npmjs.org/post/163723642530/crossenv-malware-on-the-npm-registry',
+    externalIds: [],
+    status: 'approved',
+    reportedBy: 'seed',
+  },
+  {
+    packageName: 'getcookies',
+    ecosystem: 'npm',
+    versions: ['*'],
+    severity: 'critical',
+    category: 'malicious',
+    title: 'Backdoor package enabling remote code execution via cookies',
+    summary: 'Hidden backdoor activated by specially crafted HTTP request headers.',
+    sourceUrl: 'https://blog.npmjs.org/post/173526807575/reported-malicious-module-getcookies',
+    externalIds: [],
+    status: 'approved',
+    reportedBy: 'seed',
+  },
+  {
+    packageName: 'shai-hulud',
+    ecosystem: 'npm',
+    versions: ['*'],
+    severity: 'critical',
+    category: 'malicious',
+    title: 'Worm-like malicious package — self-replicating supply-chain attack',
+    summary: 'Self-replicating npm worm that publishes copies using stolen tokens.',
+    sourceUrl: 'https://socket.dev/blog/shai-hulud-npm-worm',
+    externalIds: [],
+    status: 'approved',
+    reportedBy: 'seed',
+  },
+  {
+    packageName: 'electorn',
+    ecosystem: 'npm',
+    versions: ['*'],
+    severity: 'critical',
+    category: 'typosquat',
+    title: 'Typosquat of electron — installs cryptominer',
+    summary: 'Misspelling of electron. Installs cryptocurrency miner.',
+    sourceUrl: 'https://snyk.io/blog/typosquatting-attacks/',
+    externalIds: [],
+    status: 'approved',
+    reportedBy: 'seed',
+  },
+  {
+    packageName: 'lottie-player',
+    ecosystem: 'npm',
+    versions: ['2.0.8'],
+    severity: 'critical',
+    category: 'compromised',
+    title: 'Compromised lottie-player drains crypto wallets',
+    summary: 'Hijacked version injected wallet-draining code targeting Web3 dApp users.',
+    sourceUrl: 'https://socket.dev/blog/lottie-player-compromise',
+    externalIds: [],
+    status: 'approved',
+    reportedBy: 'seed',
+  },
+  {
+    packageName: '@nomicfoundation/sdk-ethers',
+    ecosystem: 'npm',
+    versions: ['*'],
+    severity: 'critical',
+    category: 'typosquat',
+    title: 'Typosquat targeting Hardhat/Ethereum developers',
+    summary: 'Impersonates Nomic Foundation. Steals private keys and seed phrases.',
+    sourceUrl: 'https://socket.dev/blog/malicious-packages-targeting-ethereum-developers',
+    externalIds: [],
+    status: 'approved',
+    reportedBy: 'seed',
+  },
+];
+
+async function seed() {
+  console.log('Seeding database with advisory data...');
+
+  for (const advisory of SEED_DATA) {
+    await db.insert(advisories).values(advisory).onConflictDoNothing();
+  }
+
+  console.log(`Seeded ${SEED_DATA.length} advisories.`);
+  process.exit(0);
+}
+
+seed().catch((error) => {
+  console.error('Seed failed:', error);
+  process.exit(1);
+});

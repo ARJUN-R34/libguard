@@ -1,0 +1,51 @@
+{
+  "name": "@libguard/cli",
+  "version": "0.1.1",
+  "description": "Shield your projects from npm supply-chain attacks. Checks packages against a curated registry of malicious, compromised, and typosquatted packages before installation.",
+  "type": "module",
+  "bin": {
+    "libguard": "./dist/index.cjs"
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "npm",
+    "security",
+    "supply-chain",
+    "malware",
+    "malicious-packages",
+    "typosquat",
+    "libguard",
+    "dependency-check",
+    "install-guard"
+  ],
+  "author": "Arjun Tria",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": ""
+  },
+  "homepage": "https://libguard.dev",
+  "bugs": {
+    "url": ""
+  },
+  "dependencies": {
+    "commander": "14.0.3",
+    "execa": "9.6.1",
+    "semver": "7.8.0"
+  },
+  "devDependencies": {
+    "@types/node": "25.9.1",
+    "tsup": "8.5.1",
+    "typescript": "6.0.3"
+  }
+}

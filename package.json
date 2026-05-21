@@ -1,0 +1,18 @@
+{
+  "name": "libguard",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Supply-chain attack protection registry and CLI",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "echo 'Use workspace-specific scripts'",
+    "build": "npm run build --workspaces",
+    "lint": "eslint . --ext .ts,.tsx"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "MIT"
+}
